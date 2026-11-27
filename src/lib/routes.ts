@@ -2,6 +2,8 @@
  *  el inglés vive bajo /en. */
 export type Locale = 'es' | 'en';
 
+export const mdPathFor = (href: string) => (href === '/' ? 'index' : href === '/en' ? 'en/index' : href.replace(/^\//, '').replace(/\/$/, ''));
+
 export const routes = {
   home: { es: '/', en: '/en' },
   cv: { es: '/cv', en: '/en/cv' },

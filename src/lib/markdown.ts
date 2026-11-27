@@ -5,7 +5,7 @@ import { cv, contact } from '../content/cv';
 import { home, designProjectsMeta, socialLinks } from '../content/home';
 import { proyecto, platformUrl, stack, levels } from '../content/proyecto';
 import { plaid, iclubUrl, specwallUrl, stack as plaidStack } from '../content/plaid';
-import { routes, type Locale } from './routes';
+import { mdPathFor, routes, type Locale } from './routes';
 import { adrHref, getAdrs } from './adr';
 
 export const site = 'https://jparmstrong.vercel.app';
@@ -22,7 +22,6 @@ export interface Doc {
 }
 
 /** URL absoluta del Markdown de una página HTML. `/` → `/index.md`, `/en` → `/en/index.md`. */
-export const mdPathFor = (href: string) => (href === '/' ? 'index' : href === '/en' ? 'en/index' : href.slice(1));
 export const mdUrl = (href: string) => `${site}/${mdPathFor(href)}.md`;
 
 const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join('\n');
@@ -203,5 +202,5 @@ export async function getDocs(): Promise<Doc[]> {
     const adrs = (await getAdrs(locale)).sort((x, y) => x.data.id.localeCompare(y.data.id));
     docs.push(...adrs.map(adrDoc));
   }
-  return docs;
+  return docs.map((doc) => ({ ...doc, markdown: `> Site index: [llms.txt](${site}/llms.txt) · [llms-full.txt](${site}/llms-full.txt)\n\n${doc.markdown}` }));
 }
