@@ -59,7 +59,9 @@ if (local) {
     const rule = config.routes.find((r) => new RegExp(r.src).test(page));
     assert.ok(rule?.has?.some((h) => h.key === 'accept' && h.value.includes('text/markdown')), `${page}: conditional route`);
     assert.equal(page.replace(new RegExp(rule.src), rule.dest), mdPath, `${page}: route destination`);
-    assert.ok(config.headers.some((h) => new RegExp(`^${h.source.replace(':slug', '[^/]+')}$`).test(page) && h.has?.some((x) => x.key === 'accept') && h.headers.some((x) => x.key.toLowerCase() === 'content-type' && x.value.includes('text/markdown'))), `${page}: negotiated Content-Type`);
+    assert.match(rule.headers?.['Content-Type'] ?? '', /text\/markdown/i, `${page}: negotiated Content-Type`);
+    assert.match(rule.headers?.Vary ?? '', /\baccept\b/i, `${page}: negotiated Vary`);
+    assert.match(rule.headers?.Link ?? '', /<\/llms\.txt>/i, `${page}: negotiated Link`);
   }
   console.log('Local checks passed; Vercel routing and headers require a deployed preview.');
 } else console.log('Agent readiness checks passed.');
