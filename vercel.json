@@ -1,7 +1,7 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "header",
@@ -9,10 +9,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/index.md"
+      "dest": "/index.md"
     },
     {
-      "source": "/en",
+      "src": "^/en$",
       "has": [
         {
           "type": "header",
@@ -20,10 +20,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/index.md"
+      "dest": "/en/index.md"
     },
     {
-      "source": "/cv",
+      "src": "^/cv$",
       "has": [
         {
           "type": "header",
@@ -31,10 +31,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/cv.md"
+      "dest": "/cv.md"
     },
     {
-      "source": "/proyecto",
+      "src": "^/proyecto$",
       "has": [
         {
           "type": "header",
@@ -42,10 +42,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/proyecto.md"
+      "dest": "/proyecto.md"
     },
     {
-      "source": "/plaid-ui-kit",
+      "src": "^/plaid-ui-kit$",
       "has": [
         {
           "type": "header",
@@ -53,10 +53,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/plaid-ui-kit.md"
+      "dest": "/plaid-ui-kit.md"
     },
     {
-      "source": "/en/cv",
+      "src": "^/en/cv$",
       "has": [
         {
           "type": "header",
@@ -64,10 +64,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/cv.md"
+      "dest": "/en/cv.md"
     },
     {
-      "source": "/en/project",
+      "src": "^/en/project$",
       "has": [
         {
           "type": "header",
@@ -75,10 +75,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/project.md"
+      "dest": "/en/project.md"
     },
     {
-      "source": "/en/plaid-ui-kit",
+      "src": "^/en/plaid-ui-kit$",
       "has": [
         {
           "type": "header",
@@ -86,10 +86,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/plaid-ui-kit.md"
+      "dest": "/en/plaid-ui-kit.md"
     },
     {
-      "source": "/proyecto/adr/:slug",
+      "src": "^/proyecto/adr/([^/]+)$",
       "has": [
         {
           "type": "header",
@@ -97,10 +97,10 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/proyecto/adr/:slug.md"
+      "dest": "/proyecto/adr/$1.md"
     },
     {
-      "source": "/en/project/adr/:slug",
+      "src": "^/en/project/adr/([^/]+)$",
       "has": [
         {
           "type": "header",
@@ -108,7 +108,7 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/project/adr/:slug.md"
+      "dest": "/en/project/adr/$1.md"
     }
   ],
   "headers": [
