@@ -51,16 +51,17 @@ for (const mdPath of mdPaths) {
 }
 if (local) {
   const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url)));
-  assert.ok(config.rewrites?.some((r) => r.has?.some((h) => h.type === 'header' && h.key.toLowerCase() === 'accept' && h.value.includes('text/markdown'))), 'Vercel conditional Accept rewrite');
+  assert.ok(config.routes?.some((r) => r.has?.some((h) => h.type === 'header' && h.key.toLowerCase() === 'accept' && h.value.includes('text/markdown'))), 'Vercel conditional Accept route');
   assert.ok(config.headers?.some((r) => r.source === '/(.*)' && r.headers.some((h) => h.key.toLowerCase() === 'vary' && /accept/i.test(h.value)) && r.headers.some((h) => h.key.toLowerCase() === 'link' && h.value.includes('/llms.txt'))), 'Vercel global Vary and Link');
   assert.ok(config.headers?.some((r) => r.source.includes('.md') && r.headers.some((h) => h.key.toLowerCase() === 'content-type' && h.value.includes('text/markdown'))), 'Vercel Markdown Content-Type');
   for (const mdPath of mdPaths) {
     const page = mdPath === '/index.md' ? '/' : mdPath === '/en/index.md' ? '/en' : mdPath.slice(0, -3);
-    const rule = config.rewrites.find((r) => r.source === page || (r.source.endsWith('/:slug') && page.startsWith(r.source.slice(0, -5))));
-    assert.ok(rule?.has?.some((h) => h.key === 'accept' && h.value.includes('text/markdown')), `${page}: conditional rewrite`);
-    const destination = rule.destination.replace(':slug', page.split('/').pop());
-    assert.equal(destination, mdPath, `${page}: rewrite destination`);
-    assert.ok(config.headers.some((h) => h.source === rule.source && h.has?.some((x) => x.key === 'accept') && h.headers.some((x) => x.key.toLowerCase() === 'content-type' && x.value.includes('text/markdown'))), `${page}: negotiated Content-Type`);
+    const rule = config.routes.find((r) => new RegExp(r.src).test(page));
+    assert.ok(rule?.has?.some((h) => h.key === 'accept' && h.value.includes('text/markdown')), `${page}: conditional route`);
+    assert.equal(page.replace(new RegExp(rule.src), rule.dest), mdPath, `${page}: route destination`);
+    assert.match(rule.headers?.['Content-Type'] ?? '', /text\/markdown/i, `${page}: negotiated Content-Type`);
+    assert.match(rule.headers?.Vary ?? '', /\baccept\b/i, `${page}: negotiated Vary`);
+    assert.match(rule.headers?.Link ?? '', /<\/llms\.txt>/i, `${page}: negotiated Link`);
   }
   console.log('Local checks passed; Vercel routing and headers require a deployed preview.');
 } else console.log('Agent readiness checks passed.');

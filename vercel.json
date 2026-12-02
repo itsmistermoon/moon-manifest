@@ -1,7 +1,7 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "header",
@@ -9,10 +9,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/index.md"
+      "dest": "/index.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/en",
+      "src": "^/en$",
       "has": [
         {
           "type": "header",
@@ -20,10 +25,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/index.md"
+      "dest": "/en/index.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/cv",
+      "src": "^/cv$",
       "has": [
         {
           "type": "header",
@@ -31,10 +41,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/cv.md"
+      "dest": "/cv.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/proyecto",
+      "src": "^/proyecto$",
       "has": [
         {
           "type": "header",
@@ -42,10 +57,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/proyecto.md"
+      "dest": "/proyecto.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/plaid-ui-kit",
+      "src": "^/plaid-ui-kit$",
       "has": [
         {
           "type": "header",
@@ -53,10 +73,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/plaid-ui-kit.md"
+      "dest": "/plaid-ui-kit.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/en/cv",
+      "src": "^/en/cv$",
       "has": [
         {
           "type": "header",
@@ -64,10 +89,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/cv.md"
+      "dest": "/en/cv.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/en/project",
+      "src": "^/en/project$",
       "has": [
         {
           "type": "header",
@@ -75,10 +105,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/project.md"
+      "dest": "/en/project.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/en/plaid-ui-kit",
+      "src": "^/en/plaid-ui-kit$",
       "has": [
         {
           "type": "header",
@@ -86,10 +121,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/plaid-ui-kit.md"
+      "dest": "/en/plaid-ui-kit.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/proyecto/adr/:slug",
+      "src": "^/proyecto/adr/([^/]+)$",
       "has": [
         {
           "type": "header",
@@ -97,10 +137,15 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/proyecto/adr/:slug.md"
+      "dest": "/proyecto/adr/$1.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     },
     {
-      "source": "/en/project/adr/:slug",
+      "src": "^/en/project/adr/([^/]+)$",
       "has": [
         {
           "type": "header",
@@ -108,7 +153,12 @@
           "value": ".*text/markdown.*"
         }
       ],
-      "destination": "/en/project/adr/:slug.md"
+      "dest": "/en/project/adr/$1.md",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Link": "</llms.txt>; rel=\"index\"; type=\"text/plain\"",
+        "Vary": "Accept"
+      }
     }
   ],
   "headers": [
@@ -140,166 +190,6 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/en",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/cv",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/proyecto",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/plaid-ui-kit",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/en/cv",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/en/project",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/en/plaid-ui-kit",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/proyecto/adr/:slug",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/en/project/adr/:slug",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/markdown; charset=utf-8"
         }
       ]
     }
