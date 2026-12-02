@@ -7,9 +7,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "cv": "node scripts/cv-pdf.mjs",
-    "og": "node scripts/og-image.mjs"
+    "og": "node scripts/og-image.mjs",
+    "check:agent": "node scripts/check-agent-ready.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
     "@astrojs/vercel": "^8.0.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",

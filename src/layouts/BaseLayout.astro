@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/interior.css';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import { mdPathFor } from '../lib/routes';
 
 interface Props {
   title: string;
@@ -52,6 +53,7 @@ const imageUrl = buildUrl(image ?? (isEnglish ? '/en/og-image.png' : '/og-image.
 
     <!-- SEO & Open Graph -->
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="text/markdown" href={buildUrl(`/${mdPathFor(normalizedPath)}.md`)} />
     <link rel="alternate" hreflang={alternateLang} href={alternateURL} />
     <link rel="alternate" hreflang={currentLang} href={canonicalURL} />
     <link rel="alternate" hreflang="x-default" href={isEnglish ? alternateURL : canonicalURL} />
